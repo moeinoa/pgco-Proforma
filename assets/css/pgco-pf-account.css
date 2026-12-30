@@ -1,0 +1,330 @@
+/* PGCO Proforma — Customer Account Page
+ * Uses live PGCO theme tokens so light, pgco-dark, pgco-winter, and pgco-bf work seamlessly.
+ */
+
+.pgco-pf-account-wrap {
+	--pgco-pf-surface: var(--pgco-surface, #fff);
+	--pgco-pf-surface-alt: var(--pgco-surface-alt, #f9f9f9);
+	--pgco-pf-text: var(--pgco-text, #404040);
+	--pgco-pf-text-strong: var(--pgco-secondary, #1f1f1f);
+	--pgco-pf-muted: var(--pgco-text-muted, #606060);
+	--pgco-pf-border: var(--pgco-border, #dfdfdf);
+	--pgco-pf-primary: var(--pgco-primary, #d71a20);
+	--pgco-pf-primary-dark: var(--pgco-shade-1, #c2181d);
+	--pgco-pf-success: var(--pgco-success, #16a34a);
+	--pgco-pf-radius: var(--pgco-radius-sm, 8px);
+	--pgco-pf-font: var(--pgco-font-family, inherit);
+
+	font-family: var(--pgco-pf-font);
+	color: var(--pgco-pf-text);
+	background: var(--pgco-pf-surface);
+	border: 1px solid var(--pgco-pf-border);
+	border-radius: var(--pgco-radius-md, 16px);
+	padding: 24px;
+	direction: rtl;
+}
+
+/* Override theme .pgco-prose link & heading rules inside account UI */
+body.pgco-v2 .pgco-pf-account-wrap a,
+.pgco-pf-account-wrap a {
+	text-decoration: none;
+}
+
+body.pgco-v2 .pgco-pf-account-wrap h2,
+body.pgco-v2 .pgco-pf-account-wrap h3,
+.pgco-pf-account-wrap h2,
+.pgco-pf-account-wrap h3 {
+	margin-block: 0;
+}
+
+.pgco-pf-account-wrap .price-range-words {
+	display: none !important;
+}
+
+.pgco-pf-account-wrap [hidden] {
+	display: none !important;
+}
+
+.pgco-pf-account-guest {
+	max-width: 440px;
+	margin: 24px auto;
+	padding: 24px;
+	border: 1px solid var(--pgco-border, #dfdfdf);
+	border-radius: var(--pgco-radius-md, 16px);
+	background: var(--pgco-surface, #fff);
+}
+
+.pgco-pf-account-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+	margin-bottom: 18px;
+}
+
+.pgco-pf-account-title {
+	margin: 0;
+	font-size: 20px;
+	font-weight: 700;
+	color: var(--pgco-pf-text-strong);
+}
+
+.pgco-pf-account-mobile {
+	margin: 4px 0 0;
+	font-size: 13px;
+	color: var(--pgco-pf-muted);
+}
+
+body.pgco-v2 .pgco-pf-account-wrap a.pgco-pf-account-logout,
+.pgco-pf-account-logout {
+	display: inline-flex;
+	align-items: center;
+	padding: 8px 16px;
+	border: 1px solid var(--pgco-pf-border);
+	border-radius: var(--pgco-pf-radius);
+	color: var(--pgco-pf-muted);
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+body.pgco-v2 .pgco-pf-account-wrap a.pgco-pf-account-logout:hover,
+.pgco-pf-account-logout:hover {
+	border-color: var(--pgco-pf-primary);
+	color: var(--pgco-pf-primary);
+}
+
+.pgco-pf-account-tabs {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	border-bottom: 1px solid var(--pgco-pf-border);
+	margin-bottom: 22px;
+	overflow-x: auto;
+	scrollbar-width: thin;
+}
+
+body.pgco-v2 .pgco-pf-account-wrap a.pgco-pf-account-tab,
+.pgco-pf-account-tab {
+	padding: 10px 16px;
+	border-bottom: 2px solid transparent;
+	color: var(--pgco-pf-muted);
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+body.pgco-v2 .pgco-pf-account-wrap a.pgco-pf-account-tab:hover,
+.pgco-pf-account-tab:hover {
+	color: var(--pgco-pf-text-strong);
+}
+
+body.pgco-v2 .pgco-pf-account-wrap a.pgco-pf-account-tab.is-active,
+.pgco-pf-account-tab.is-active {
+	color: var(--pgco-pf-primary);
+	border-bottom-color: var(--pgco-pf-primary);
+}
+
+/* ── Invoices table ────────────────────────────────────────────────────── */
+
+.pgco-pf-account-table-wrap {
+	overflow-x: auto;
+	scrollbar-width: thin;
+	scrollbar-color: var(--pgco-pf-primary) var(--pgco-pf-border);
+}
+
+body.pgco-v2 .pgco-pf-account-table,
+.pgco-pf-account-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13.5px;
+	margin: 0;
+}
+
+body.pgco-v2 .pgco-pf-account-table th,
+body.pgco-v2 .pgco-pf-account-table td,
+.pgco-pf-account-table th,
+.pgco-pf-account-table td {
+	padding: 12px;
+	border: 1px solid var(--pgco-pf-border);
+	text-align: center;
+	vertical-align: middle;
+	white-space: nowrap;
+}
+
+body.pgco-v2 .pgco-pf-account-table th,
+.pgco-pf-account-table th {
+	background: var(--pgco-pf-surface-alt);
+	color: var(--pgco-pf-text-strong);
+	font-weight: 700;
+}
+
+.pgco-pf-acc-total {
+	font-weight: 700;
+	color: var(--pgco-pf-text-strong);
+}
+
+.pgco-pf-status-badge {
+	display: inline-block;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 700;
+}
+.pgco-pf-status-badge--pending { background: rgb(245 158 11 / 0.16); color: #b45309; }
+.pgco-pf-status-badge--approved { background: rgb(22 163 74 / 0.16); color: #15803d; }
+.pgco-pf-status-badge--rejected { background: rgb(215 26 32 / 0.16); color: #d71a20; }
+.pgco-pf-status-badge--expired { background: rgb(100 116 139 / 0.18); color: #475569; }
+
+html.pgco-winter .pgco-pf-status-badge--pending,
+html.pgco-dark .pgco-pf-status-badge--pending { color: #fcd34d; }
+html.pgco-winter .pgco-pf-status-badge--approved,
+html.pgco-dark .pgco-pf-status-badge--approved { color: #4ade80; }
+html.pgco-winter .pgco-pf-status-badge--rejected,
+html.pgco-dark .pgco-pf-status-badge--rejected { color: #f87171; }
+html.pgco-winter .pgco-pf-status-badge--expired,
+html.pgco-dark .pgco-pf-status-badge--expired { color: #cbd5e1; }
+
+.pgco-pf-acc-actions {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+
+body.pgco-v2 .pgco-pf-account-wrap a.pgco-pf-acc-btn,
+.pgco-pf-acc-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 36px;
+	padding: 6px 14px;
+	margin-block: 0;
+	border: 1px solid var(--pgco-pf-border);
+	border-radius: 7px;
+	background: var(--pgco-pf-surface-alt);
+	color: var(--pgco-pf-text-strong);
+	font-family: var(--pgco-pf-font);
+	font-size: 12.5px;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+body.pgco-v2 .pgco-pf-account-wrap a.pgco-pf-acc-btn:hover,
+.pgco-pf-acc-btn:hover {
+	border-color: var(--pgco-pf-text-strong);
+}
+
+body.pgco-v2 .pgco-pf-account-wrap a.pgco-pf-acc-btn--primary,
+.pgco-pf-acc-btn--primary {
+	background: var(--pgco-pf-primary);
+	border-color: var(--pgco-pf-primary);
+	color: #fff;
+}
+
+body.pgco-v2 .pgco-pf-account-wrap a.pgco-pf-acc-btn--primary:hover,
+.pgco-pf-acc-btn--primary:hover {
+	background: var(--pgco-pf-primary-dark);
+	border-color: var(--pgco-pf-primary-dark);
+	color: #fff;
+}
+
+.pgco-pf-acc-btn:disabled {
+	opacity: 0.65;
+	cursor: not-allowed;
+}
+
+/* ── Empty state ───────────────────────────────────────────────────────── */
+
+.pgco-pf-account-empty {
+	padding: 40px 16px;
+	text-align: center;
+}
+
+.pgco-pf-account-empty-title {
+	margin: 0 0 6px;
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--pgco-pf-text-strong);
+}
+
+.pgco-pf-account-empty-hint {
+	margin: 0;
+	font-size: 13px;
+	color: var(--pgco-pf-muted);
+}
+
+/* ── Edit tab cards ────────────────────────────────────────────────────── */
+
+.pgco-pf-edit-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 18px;
+}
+
+.pgco-pf-edit-card {
+	display: flex;
+	flex-direction: column;
+	padding: 20px;
+	border: 1px solid var(--pgco-pf-border);
+	border-radius: var(--pgco-pf-radius);
+	background: var(--pgco-pf-surface-alt);
+}
+
+body.pgco-v2 .pgco-pf-account-wrap .pgco-pf-edit-card h3,
+.pgco-pf-edit-card h3 {
+	margin: 0 0 14px;
+	font-size: 15.5px;
+	font-weight: 700;
+	color: var(--pgco-pf-text-strong);
+}
+
+.pgco-pf-edit-form {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.pgco-pf-edit-form .pgco-pf-auth-submit {
+	margin-top: auto;
+}
+
+.pgco-pf-acc-msg {
+	margin: 0;
+	padding: 8px 12px;
+	border-radius: 6px;
+	font-size: 13px;
+	background: rgb(22 163 74 / 0.14);
+	color: #15803d;
+}
+
+.pgco-pf-acc-msg.is-error {
+	background: rgb(215 26 32 / 0.12);
+	color: var(--pgco-pf-primary);
+}
+
+html.pgco-winter .pgco-pf-acc-msg:not(.is-error),
+html.pgco-dark .pgco-pf-acc-msg:not(.is-error) {
+	color: #4ade80;
+}
+
+.pgco-pf-acc-msg[hidden] {
+	display: none;
+}
+
+/* Winter Arctic Night polish */
+html.pgco-winter .pgco-pf-account-wrap,
+html.pgco-winter .pgco-pf-account-guest,
+html.pgco-winter .pgco-pf-edit-card {
+	border-color: var(--pgco-winter-border-ice, var(--pgco-border));
+}
+
+@media (max-width: 768px) {
+	.pgco-pf-account-wrap { padding: 16px; }
+	.pgco-pf-edit-grid { grid-template-columns: 1fr; }
+}

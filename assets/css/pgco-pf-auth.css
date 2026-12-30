@@ -1,0 +1,415 @@
+/* PGCO Proforma — OTP Auth modal, standalone form & account icon menu
+ * Reads live PGCO theme tokens directly so light, pgco-dark, pgco-winter, and pgco-bf work seamlessly.
+ */
+
+.pgco-pf-modal,
+.pgco-pf-auth-wrap,
+.pgco-pf-auth-icon-wrap {
+	--pgco-pf-surface: var(--pgco-surface, #fff);
+	--pgco-pf-surface-alt: var(--pgco-surface-alt, #f9f9f9);
+	--pgco-pf-text: var(--pgco-text, #404040);
+	--pgco-pf-text-strong: var(--pgco-secondary, #1f1f1f);
+	--pgco-pf-muted: var(--pgco-text-muted, #606060);
+	--pgco-pf-border: var(--pgco-border, #dfdfdf);
+	--pgco-pf-primary: var(--pgco-primary, #d71a20);
+	--pgco-pf-primary-dark: var(--pgco-shade-1, #c2181d);
+	--pgco-pf-success: var(--pgco-success, #16a34a);
+	--pgco-pf-radius: var(--pgco-radius-sm, 8px);
+	--pgco-pf-font: var(--pgco-font-family, inherit);
+}
+
+/* ── Icon & dropdown menu ──────────────────────────────────────────────── */
+
+.pgco-pf-auth-icon-wrap {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	font-family: var(--pgco-pf-font);
+}
+
+.pgco-pf-auth-icon-wrap [hidden] {
+	display: none !important;
+}
+
+.pgco-pf-auth-icon-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	margin-block: 0;
+	border: 1px solid var(--pgco-pf-border);
+	border-radius: var(--pgco-pf-radius);
+	background: var(--pgco-pf-surface);
+	color: var(--pgco-pf-text-strong);
+	font-family: var(--pgco-pf-font);
+	cursor: pointer;
+}
+
+.pgco-pf-auth-icon-btn:hover,
+.pgco-pf-auth-icon-btn--active {
+	border-color: var(--pgco-pf-primary);
+	color: var(--pgco-pf-primary);
+}
+
+.pgco-pf-account-menu-root {
+	position: relative;
+}
+
+.pgco-pf-account-menu {
+	position: absolute;
+	top: calc(100% + 8px);
+	left: 0;
+	min-width: 210px;
+	padding: 6px;
+	border: 1px solid var(--pgco-pf-border);
+	border-radius: var(--pgco-pf-radius);
+	background: var(--pgco-pf-surface);
+	box-shadow: 0 12px 32px rgb(0 0 0 / 0.16);
+	z-index: 1000;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.pgco-pf-account-menu[hidden] {
+	display: none;
+}
+
+.pgco-pf-account-menu-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 9px 12px;
+	border-radius: 6px;
+	color: var(--pgco-pf-text);
+	font-size: 13.5px;
+	font-weight: 500;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.pgco-pf-account-menu-item:hover {
+	background: var(--pgco-pf-surface-alt);
+	color: var(--pgco-pf-text-strong);
+}
+
+.pgco-pf-account-menu-item--danger:hover {
+	background: rgb(215 26 32 / 0.12);
+	color: var(--pgco-pf-primary);
+}
+
+/* ── Modal overlay & dialog ────────────────────────────────────────────── */
+
+.pgco-pf-modal-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgb(0 0 0 / 0.5);
+	backdrop-filter: blur(3px);
+	opacity: 0;
+	z-index: 100001;
+}
+
+.pgco-pf-modal-overlay.pgco-pf-visible {
+	opacity: 1;
+}
+
+.pgco-pf-modal {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -46%) scale(0.97);
+	width: min(420px, calc(100vw - 28px));
+	max-height: calc(100vh - 32px);
+	overflow-y: auto;
+	border: 1px solid var(--pgco-pf-border);
+	border-radius: var(--pgco-radius-md, 16px);
+	background: var(--pgco-pf-surface);
+	color: var(--pgco-pf-text);
+	font-family: var(--pgco-pf-font);
+	box-shadow: 0 20px 48px rgb(0 0 0 / 0.25);
+	opacity: 0;
+	pointer-events: none;
+	z-index: 100002;
+	direction: rtl;
+}
+
+.pgco-pf-modal.pgco-pf-open {
+	opacity: 1;
+	pointer-events: auto;
+	transform: translate(-50%, -50%) scale(1);
+}
+
+.pgco-pf-modal-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 20px;
+	border-bottom: 1px solid var(--pgco-pf-border);
+}
+
+.pgco-pf-modal-title {
+	margin: 0;
+	font-size: 17px;
+	font-weight: 700;
+	color: var(--pgco-pf-text-strong);
+}
+
+.pgco-pf-modal-close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	margin-block: 0;
+	border: none;
+	border-radius: var(--pgco-pf-radius);
+	background: var(--pgco-pf-surface-alt);
+	color: var(--pgco-pf-text-strong);
+	cursor: pointer;
+}
+
+.pgco-pf-modal-close:hover {
+	background: var(--pgco-pf-border);
+}
+
+.pgco-pf-modal-body {
+	padding: 20px;
+}
+
+/* ── Auth form (modal & standalone) ────────────────────────────────────── */
+
+.pgco-pf-auth-wrap {
+	font-family: var(--pgco-pf-font);
+	color: var(--pgco-pf-text);
+	direction: rtl;
+}
+
+.pgco-pf-auth-step {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.pgco-pf-auth-step[hidden] {
+	display: none;
+}
+
+.pgco-pf-auth-intro,
+.pgco-pf-auth-code-hint,
+.pgco-pf-auth-hint {
+	margin: 0;
+	font-size: 13.5px;
+	line-height: 1.6;
+	color: var(--pgco-pf-muted);
+}
+
+.pgco-pf-auth-code-hint strong {
+	display: inline-block;
+	margin-inline-start: 4px;
+	color: var(--pgco-pf-text-strong);
+	font-weight: 700;
+}
+
+.pgco-pf-auth-name-wrap {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 12px;
+	border: 1px dashed var(--pgco-pf-border);
+	border-radius: var(--pgco-pf-radius);
+	background: var(--pgco-pf-surface-alt);
+}
+
+.pgco-pf-auth-name-wrap[hidden] {
+	display: none;
+}
+
+.pgco-pf-auth-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.pgco-pf-auth-field label {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--pgco-pf-text-strong);
+}
+
+.pgco-pf-auth-field input {
+	width: 100%;
+	height: 44px;
+	padding: 0 12px;
+	margin-block: 0;
+	border: 1px solid var(--pgco-pf-border);
+	border-radius: var(--pgco-pf-radius);
+	background: var(--pgco-pf-surface-alt);
+	color: var(--pgco-pf-text-strong);
+	font-family: var(--pgco-pf-font);
+	font-size: 14.5px;
+	box-sizing: border-box;
+}
+
+.pgco-pf-auth-field input:focus {
+	outline: 2px solid var(--pgco-pf-primary);
+	outline-offset: 1px;
+	border-color: var(--pgco-pf-primary);
+}
+
+.pgco-pf-auth-code-input {
+	text-align: center;
+	letter-spacing: 8px;
+	font-size: 20px !important;
+	font-weight: 700;
+}
+
+.pgco-pf-auth-back {
+	align-self: flex-start;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px 0;
+	margin-block: 0;
+	border: none;
+	background: transparent;
+	color: var(--pgco-pf-muted);
+	font-family: var(--pgco-pf-font);
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.pgco-pf-auth-back:hover {
+	color: var(--pgco-pf-text-strong);
+}
+
+.pgco-pf-auth-error {
+	margin: 0;
+	padding: 9px 12px;
+	border-radius: var(--pgco-pf-radius);
+	background: rgb(215 26 32 / 0.12);
+	color: var(--pgco-pf-primary);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.pgco-pf-auth-error[hidden] {
+	display: none;
+}
+
+.pgco-pf-auth-submit {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	min-height: 44px;
+	padding: 10px 16px;
+	margin-block: 0;
+	border: none;
+	border-radius: var(--pgco-pf-radius);
+	background: var(--pgco-pf-primary);
+	color: #fff;
+	font-family: var(--pgco-pf-font);
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.pgco-pf-auth-submit:hover {
+	background: var(--pgco-pf-primary-dark);
+}
+
+.pgco-pf-auth-submit:disabled {
+	opacity: 0.7;
+	cursor: not-allowed;
+}
+
+.pgco-pf-auth-spinner {
+	display: none;
+	width: 16px;
+	height: 16px;
+	border: 2px solid rgb(255 255 255 / 0.4);
+	border-top-color: #fff;
+	border-radius: 50%;
+}
+
+.pgco-pf-auth-submit.is-loading .pgco-pf-auth-spinner {
+	display: inline-block;
+	animation: pgco-pf-spin 0.7s linear infinite;
+}
+
+.pgco-pf-auth-resend {
+	width: 100%;
+	padding: 8px;
+	margin-block: 0;
+	border: none;
+	background: transparent;
+	color: var(--pgco-pf-muted);
+	font-family: var(--pgco-pf-font);
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.pgco-pf-auth-resend:not(:disabled) {
+	color: var(--pgco-pf-primary);
+	font-weight: 600;
+}
+
+.pgco-pf-auth-resend:disabled {
+	cursor: default;
+}
+
+.pgco-pf-auth-step-success {
+	align-items: center;
+	text-align: center;
+	padding: 16px 8px;
+}
+
+.pgco-pf-auth-success-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: rgb(22 163 74 / 0.16);
+	color: var(--pgco-pf-success);
+}
+
+.pgco-pf-auth-success-msg {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--pgco-pf-text-strong);
+}
+
+/* ── Winter Arctic Night polish ────────────────────────────────────────── */
+
+html.pgco-winter .pgco-pf-modal,
+html.pgco-winter .pgco-pf-account-menu {
+	border-color: var(--pgco-winter-border-ice, var(--pgco-border));
+	box-shadow: 0 20px 48px rgb(4 11 20 / 0.6);
+}
+
+html.pgco-winter .pgco-pf-auth-field input:focus {
+	outline-color: var(--pgco-winter-ice, var(--pgco-primary));
+	border-color: var(--pgco-winter-ice, var(--pgco-primary));
+}
+
+@keyframes pgco-pf-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.pgco-pf-modal-overlay {
+		transition: opacity 200ms ease;
+	}
+	.pgco-pf-modal {
+		transition: opacity 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+}

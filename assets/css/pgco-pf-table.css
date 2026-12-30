@@ -1,0 +1,172 @@
+/* PGCO Proforma — Styles for the «خرید» action column in pgco-tables */
+
+:root {
+	--pgco-pf-add-bg: #e8f7ee;
+	--pgco-pf-add-color: #128044;
+	--pgco-pf-add-hover: var(--pgco-success, #16a34a);
+	--pgco-pf-contact-bg: #fdecec;
+	--pgco-pf-contact-color: var(--pgco-primary, #d71a20);
+	--pgco-pf-contact-hover: var(--pgco-primary, #d71a20);
+	--pgco-pf-tooltip-bg: var(--pgco-secondary, #1f1f1f);
+	--pgco-pf-tooltip-color: #fff;
+}
+
+html.pgco-dark {
+	--pgco-pf-add-bg: rgb(22 163 74 / 0.2);
+	--pgco-pf-add-color: #4ade80;
+	--pgco-pf-contact-bg: rgb(215 26 32 / 0.2);
+	--pgco-pf-contact-color: #f87171;
+	--pgco-pf-tooltip-bg: var(--pgco-surface-alt, #111);
+	--pgco-pf-tooltip-color: var(--pgco-text, #fff);
+}
+
+html.pgco-winter {
+	--pgco-pf-add-bg: rgb(56 189 248 / 0.16);
+	--pgco-pf-add-color: var(--pgco-winter-ice, #7dd3fc);
+	--pgco-pf-tooltip-bg: var(--pgco-surface-alt, #152740);
+	--pgco-pf-tooltip-color: var(--pgco-text, #eaf3ff);
+}
+
+.pgco-pf-col-header,
+.pgco-pf-col-action,
+.pgco-pf-col-foot {
+	text-align: center;
+	white-space: nowrap;
+}
+
+.pgco-pf-add-btn,
+.pgco-pf-contact-btn {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	margin-block: 0;
+	border: none;
+	border-radius: var(--pgco-radius-sm, 8px);
+	font-family: var(--pgco-font-family, inherit);
+	cursor: pointer;
+	text-decoration: none;
+	vertical-align: middle;
+	z-index: 0;
+}
+
+.pgco-pf-btn-icon {
+	display: inline-flex;
+	line-height: 0;
+	pointer-events: none;
+}
+
+.pgco-pf-btn-icon svg {
+	display: block;
+}
+
+/* Add to proforma button */
+.pgco-pf-add-btn {
+	background-color: var(--pgco-pf-add-bg);
+	color: var(--pgco-pf-add-color);
+}
+
+.pgco-pf-add-btn:hover,
+.pgco-pf-add-btn:focus-visible {
+	background-color: var(--pgco-pf-add-hover);
+	color: #fff;
+	box-shadow: 0 4px 10px rgb(22 163 74 / 0.25);
+}
+
+.pgco-pf-add-btn:disabled {
+	background-color: #eef0f2;
+	color: #9ca3af;
+	cursor: not-allowed;
+	box-shadow: none;
+}
+
+.pgco-pf-add-btn.pgco-pf-added {
+	background-color: var(--pgco-pf-add-hover);
+	color: #fff;
+}
+
+/* Call us button */
+.pgco-pf-contact-btn {
+	background-color: var(--pgco-pf-contact-bg);
+	color: var(--pgco-pf-contact-color);
+}
+
+.pgco-pf-contact-btn:hover,
+.pgco-pf-contact-btn:focus-visible {
+	background-color: var(--pgco-pf-contact-hover);
+	color: #fff;
+	box-shadow: 0 4px 10px rgb(215 26 32 / 0.25);
+}
+
+.pgco-pf-contact-btn--disabled {
+	background-color: #f1f1f1;
+	color: #a6a6a6;
+	cursor: not-allowed;
+	pointer-events: none;
+}
+
+/* Custom tooltip (aligned to left edge so it opens inward in RTL tables and never causes horizontal scroll) */
+.pgco-pf-btn-tooltip {
+	position: absolute;
+	bottom: calc(100% + 8px);
+	left: 0;
+	right: auto;
+	transform: translateY(4px);
+	white-space: nowrap;
+	padding: 5px 10px;
+	border-radius: 6px;
+	background-color: var(--pgco-pf-tooltip-bg);
+	color: var(--pgco-pf-tooltip-color);
+	font-family: var(--pgco-font-family, inherit);
+	font-size: 11.5px;
+	font-weight: 500;
+	line-height: 1.4;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	z-index: 20;
+}
+
+.pgco-pf-btn-tooltip::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	left: 17px;
+	transform: translateX(-50%);
+	border: 5px solid transparent;
+	border-top-color: var(--pgco-pf-tooltip-bg);
+}
+
+.pgco-pf-add-btn:hover .pgco-pf-btn-tooltip,
+.pgco-pf-add-btn:focus-visible .pgco-pf-btn-tooltip,
+.pgco-pf-contact-btn:hover .pgco-pf-btn-tooltip,
+.pgco-pf-contact-btn:focus-visible .pgco-pf-btn-tooltip {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.pgco-pf-add-btn,
+	.pgco-pf-contact-btn {
+		transition: background-color 180ms ease, color 180ms ease, translate 180ms ease, scale 180ms ease, box-shadow 180ms ease;
+	}
+
+	.pgco-pf-add-btn:hover,
+	.pgco-pf-contact-btn:hover {
+		translate: 0 -1px;
+	}
+
+	.pgco-pf-add-btn:active,
+	.pgco-pf-contact-btn:active {
+		translate: 0 0;
+		scale: 0.94;
+	}
+
+	.pgco-pf-btn-tooltip {
+		transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+	}
+}
