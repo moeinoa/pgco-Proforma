@@ -588,8 +588,74 @@ body.pgco-v2 .pgco-pf-cart-table td.pgco-pf-col-desc,
 }
 
 @media (max-width: 640px) {
+	.pgco-pf-cart-wrap {
+		padding: 14px;
+	}
+	.pgco-pf-drawer-footer {
+		padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+	}
 	.pgco-pf-drawer-footer-actions {
 		grid-template-columns: 1fr;
+	}
+	.pgco-pf-qty-input {
+		font-size: 16px;
+	}
+	.pgco-pf-cart-table-wrap {
+		overflow-x: visible;
+	}
+	body.pgco-v2 .pgco-pf-cart-table thead,
+	.pgco-pf-cart-table thead {
+		display: none;
+	}
+	body.pgco-v2 .pgco-pf-cart-table tbody,
+	.pgco-pf-cart-table tbody {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+	body.pgco-v2 .pgco-pf-cart-table tr,
+	.pgco-pf-cart-table tr {
+		display: block;
+		border: 1px solid var(--pgco-pf-border);
+		border-radius: var(--pgco-pf-radius);
+		background: var(--pgco-pf-surface-alt);
+		padding: 10px 12px;
+	}
+	body.pgco-v2 .pgco-pf-cart-table td,
+	.pgco-pf-cart-table td {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		border: 0;
+		border-bottom: 1px solid var(--pgco-pf-border);
+		padding: 8px 0;
+		text-align: left;
+		min-width: 0;
+	}
+	body.pgco-v2 .pgco-pf-cart-table td:last-child,
+	.pgco-pf-cart-table td:last-child {
+		border-bottom: 0;
+		padding-bottom: 2px;
+	}
+	body.pgco-v2 .pgco-pf-cart-table td::before,
+	.pgco-pf-cart-table td::before {
+		content: attr(data-label);
+		font-size: 12px;
+		font-weight: 600;
+		color: var(--pgco-pf-muted);
+		flex-shrink: 0;
+	}
+	body.pgco-v2 .pgco-pf-cart-table td.pgco-pf-col-desc,
+	.pgco-pf-cart-table td.pgco-pf-col-desc {
+		display: block;
+		min-width: 0;
+		text-align: right;
+		padding-top: 2px;
+	}
+	body.pgco-v2 .pgco-pf-cart-table td.pgco-pf-col-desc::before,
+	.pgco-pf-cart-table td.pgco-pf-col-desc::before {
+		display: none;
 	}
 	.pgco-pf-cart-footer {
 		flex-direction: column;
@@ -604,6 +670,21 @@ body.pgco-v2 .pgco-pf-cart-table td.pgco-pf-col-desc,
 		flex-direction: row;
 		align-items: center;
 		justify-content: space-between;
+	}
+}
+
+@media (max-width: 420px) {
+	.pgco-pf-drawer-header,
+	.pgco-pf-drawer-body,
+	.pgco-pf-drawer-footer {
+		padding-inline: 14px;
+	}
+	.pgco-pf-drawer-footer {
+		padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+	}
+	.pgco-pf-item-bottom {
+		flex-wrap: wrap;
+		gap: 8px;
 	}
 }
 

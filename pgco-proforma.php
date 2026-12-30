@@ -1,18 +1,20 @@
 <?php
 /**
  * Plugin Name: PGCO Proforma
+ * Plugin URI: https://github.com/moeinoa/pgco-Proforma
  * Description: سیستم پیش‌فاکتور، سبد، ورود پیامکی و حساب کاربری اختصاصی پتروگرایش با اتصال نرم به جداول قیمت pgco-tables.
- * Version: 1.1.2
+ * Version: 1.2.0
  * Requires at least: 6.0
  * Requires PHP: 8.1
- * Author: PGCO
+ * Author: Moein Akbari
+ * Author URI: https://moein-akbari.ir/
  * Text Domain: pgco-proforma
  * Domain Path: /languages
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PGCO_PF_VERSION', '1.1.2' );
+define( 'PGCO_PF_VERSION', '1.2.0' );
 define( 'PGCO_PF_DB_VERSION', '1.0.0' );
 define( 'PGCO_PF_ROLES_VERSION', '1.0.0' );
 define( 'PGCO_PF_FILE', __FILE__ );

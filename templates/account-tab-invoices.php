@@ -28,15 +28,15 @@ defined( 'ABSPATH' ) || exit;
 					$view_url     = PGCO_PF_Invoice::invoice_url( (string) ( $inv['access_token'] ?? '' ) );
 					?>
 					<tr>
-						<td data-price-processed="1"><strong dir="ltr"><?php echo esc_html( (string) $inv['invoice_number'] ); ?></strong></td>
-						<td data-price-processed="1"><?php echo esc_html( PGCO_PF_Helpers::format_jalali_date( (string) $inv['created_at'] ) ); ?></td>
-						<td data-price-processed="1" class="pgco-pf-acc-total"><?php echo esc_html( PGCO_PF_Helpers::format_toman( (float) $inv['total'] ) ); ?></td>
-						<td data-price-processed="1">
+						<td data-label="<?php esc_attr_e( 'شماره پیش‌فاکتور', 'pgco-proforma' ); ?>" data-price-processed="1"><strong dir="ltr"><?php echo esc_html( (string) $inv['invoice_number'] ); ?></strong></td>
+						<td data-label="<?php esc_attr_e( 'تاریخ صدور', 'pgco-proforma' ); ?>" data-price-processed="1"><?php echo esc_html( PGCO_PF_Helpers::format_jalali_date( (string) $inv['created_at'] ) ); ?></td>
+						<td data-label="<?php esc_attr_e( 'مبلغ کل (تومان)', 'pgco-proforma' ); ?>" data-price-processed="1" class="pgco-pf-acc-total"><?php echo esc_html( PGCO_PF_Helpers::format_toman( (float) $inv['total'] ) ); ?></td>
+						<td data-label="<?php esc_attr_e( 'وضعیت', 'pgco-proforma' ); ?>" data-price-processed="1">
 							<span class="pgco-pf-status-badge pgco-pf-status-badge--<?php echo esc_attr( $status ); ?>">
 								<?php echo esc_html( $status_label ); ?>
 							</span>
 						</td>
-						<td data-price-processed="1">
+						<td data-label="<?php esc_attr_e( 'عملیات', 'pgco-proforma' ); ?>" data-price-processed="1">
 							<div class="pgco-pf-acc-actions">
 								<a href="<?php echo esc_url( $view_url ); ?>" class="pgco-pf-acc-btn pgco-pf-acc-btn--primary" target="_blank" rel="noopener noreferrer">
 									<?php esc_html_e( 'مشاهده / چاپ', 'pgco-proforma' ); ?>

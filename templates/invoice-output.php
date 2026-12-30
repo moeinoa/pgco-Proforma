@@ -252,9 +252,13 @@ table.pgco-inv-table {
 	color: var(--pgco-inv-muted);
 }
 @media (max-width: 640px) {
-	.pgco-inv-sheet { padding: 18px 16px; }
+	.pgco-inv-actions .pgco-inv-btn { flex: 1 1 auto; justify-content: center; font-size: 12.5px; padding: 8px 12px; }
+	.pgco-inv-sheet { padding: 18px 14px; }
 	.pgco-inv-header { flex-wrap: wrap; }
+	.pgco-inv-logo { max-height: 36px; }
+	.pgco-inv-brand h1 { font-size: 16px; }
 	.pgco-inv-parties { grid-template-columns: 1fr; }
+	.pgco-inv-table th, .pgco-inv-table td { padding: 7px 6px; font-size: 12px; }
 	.pgco-inv-totals { width: 100%; min-width: 0; }
 	.pgco-inv-meta { align-items: flex-start; text-align: right; }
 }

@@ -170,3 +170,19 @@ html.pgco-winter {
 		transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
 	}
 }
+
+/* Mobile & touch devices: compact buttons and no sticky tooltips after tap */
+@media (hover: none) {
+	.pgco-pf-btn-tooltip {
+		display: none !important;
+	}
+}
+
+@media (max-width: 450px) {
+	.pgco-pf-add-btn,
+	.pgco-pf-contact-btn {
+		width: 30px;
+		height: 30px;
+		border-radius: 7px;
+	}
+}

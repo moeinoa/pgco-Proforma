@@ -328,3 +328,76 @@ html.pgco-winter .pgco-pf-edit-card {
 	.pgco-pf-account-wrap { padding: 16px; }
 	.pgco-pf-edit-grid { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 640px) {
+	.pgco-pf-account-wrap {
+		padding: 14px;
+	}
+	.pgco-pf-account-wrap input {
+		font-size: 16px;
+	}
+	body.pgco-v2 .pgco-pf-account-wrap a.pgco-pf-account-tab,
+	.pgco-pf-account-tab {
+		padding: 8px 12px;
+		font-size: 13px;
+	}
+	.pgco-pf-edit-card {
+		padding: 14px;
+	}
+	.pgco-pf-account-table-wrap {
+		overflow-x: visible;
+	}
+	body.pgco-v2 .pgco-pf-account-table thead,
+	.pgco-pf-account-table thead {
+		display: none;
+	}
+	body.pgco-v2 .pgco-pf-account-table tbody,
+	.pgco-pf-account-table tbody {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+	body.pgco-v2 .pgco-pf-account-table tr,
+	.pgco-pf-account-table tr {
+		display: block;
+		border: 1px solid var(--pgco-pf-border);
+		border-radius: var(--pgco-pf-radius);
+		background: var(--pgco-pf-surface-alt);
+		padding: 10px 12px;
+	}
+	body.pgco-v2 .pgco-pf-account-table td,
+	.pgco-pf-account-table td {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+		border: 0;
+		border-bottom: 1px solid var(--pgco-pf-border);
+		padding: 8px 0;
+		white-space: normal;
+	}
+	body.pgco-v2 .pgco-pf-account-table td:last-child,
+	.pgco-pf-account-table td:last-child {
+		display: block;
+		border-bottom: 0;
+		padding-bottom: 2px;
+	}
+	body.pgco-v2 .pgco-pf-account-table td::before,
+	.pgco-pf-account-table td::before {
+		content: attr(data-label);
+		font-size: 12px;
+		font-weight: 600;
+		color: var(--pgco-pf-muted);
+		flex-shrink: 0;
+	}
+	body.pgco-v2 .pgco-pf-account-table td:last-child::before,
+	.pgco-pf-account-table td:last-child::before {
+		display: none;
+	}
+	.pgco-pf-acc-actions {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		width: 100%;
+		margin-top: 4px;
+	}
+}

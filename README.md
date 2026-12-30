@@ -76,6 +76,7 @@ All SQL time comparisons use `DateTime` + `wp_timezone()` (Gregorian) so Persian
 
 ## Version History
 
+- **1.2.0** — Complete responsive/mobile optimization (stacked cards for cart and account tables, touch-friendly tooltips, iOS input zoom prevention, `100dvh` auth modal, safe-area drawer footer) and updated plugin author metadata.
 - **1.1.2** — Bi-directionally merged `pgco_inbox` (`pgco_manage_leads`) and `pgco_invoice_manager` (`pgco_pf_manage_invoices`) capabilities; restricted plugin settings to `manage_options`.
 - **1.1.1** — Fixed `[hidden]` display conflict on guest/logged-in header auth icon buttons.
 - **1.1.0** — Redesigned RTL admin dashboard (KPI cards, status pills, tabbed settings) and added Jalali date range filtering.

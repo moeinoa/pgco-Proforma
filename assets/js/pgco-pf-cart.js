@@ -265,14 +265,14 @@
 
 		items.forEach( function ( item ) {
 			html += '<tr data-item-key="' + escapeHtml( item.item_key ) + '">' +
-				'<td class="pgco-pf-col-desc" data-price-processed="1">' +
+				'<td class="pgco-pf-col-desc" data-label="شرح کالا" data-price-processed="1">' +
 				'<div class="pgco-pf-item-desc">' + escapeHtml( item.description ) + '</div>' +
 				( item.code ? '<div class="pgco-pf-item-meta">' + escapeHtml( cfg.i18n.code ) + ': ' + escapeHtml( item.code ) + '</div>' : '' ) +
 				'</td>' +
-				'<td class="pgco-pf-col-num" data-price-processed="1">' + escapeHtml( item.unit_price_formatted ) + '</td>' +
-				'<td class="pgco-pf-col-qty" data-price-processed="1"><div class="pgco-pf-item-qty-wrap">' + buildQtyControl( item ) + '<span class="pgco-pf-item-unit">' + escapeHtml( item.unit_label ) + '</span></div></td>' +
-				'<td class="pgco-pf-col-num pgco-pf-col-total" data-price-processed="1">' + escapeHtml( item.line_total_formatted ) + '</td>' +
-				'<td class="pgco-pf-col-del" data-price-processed="1"><button type="button" class="pgco-pf-item-remove" data-pgco-pf-remove="' + escapeHtml( item.item_key ) + '" aria-label="' + escapeHtml( cfg.i18n.remove ) + '">×</button></td>' +
+				'<td class="pgco-pf-col-num" data-label="' + escapeHtml( cfg.i18n.unitPrice ) + ' (' + escapeHtml( cfg.i18n.toman ) + ')" data-price-processed="1">' + escapeHtml( item.unit_price_formatted ) + '</td>' +
+				'<td class="pgco-pf-col-qty" data-label="' + escapeHtml( cfg.i18n.quantity ) + '" data-price-processed="1"><div class="pgco-pf-item-qty-wrap">' + buildQtyControl( item ) + '<span class="pgco-pf-item-unit">' + escapeHtml( item.unit_label ) + '</span></div></td>' +
+				'<td class="pgco-pf-col-num pgco-pf-col-total" data-label="' + escapeHtml( cfg.i18n.lineTotal ) + ' (' + escapeHtml( cfg.i18n.toman ) + ')" data-price-processed="1">' + escapeHtml( item.line_total_formatted ) + '</td>' +
+				'<td class="pgco-pf-col-del" data-label="' + escapeHtml( cfg.i18n.remove ) + '" data-price-processed="1"><button type="button" class="pgco-pf-item-remove" data-pgco-pf-remove="' + escapeHtml( item.item_key ) + '" aria-label="' + escapeHtml( cfg.i18n.remove ) + '">×</button></td>' +
 				'</tr>';
 		} );
 
